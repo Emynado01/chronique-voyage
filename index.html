@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#daeaf5" />
+    <title>Chronique — Levez le voile</title>
+    <meta
+      name="description"
+      content="Jeu de rôle textuel multijoueur. Découvrez les îles du ciel et jouez votre première aventure dans la clairière de Sylveronce."
+    />
+    <link rel="icon" href="/chronique-voyage/art/book.webp" />
+    <link rel="preload" as="font" href="/chronique-voyage/voyage/cormorant-garamond-latin-500-normal.woff2" crossorigin />
+    <link rel="preload" as="font" href="/chronique-voyage/voyage/cormorant-garamond-latin-500-italic.woff2" crossorigin />
+    <noscript
+      ><style>
+        #attente,
+        .outils,
+        main {
+          display: none;
+        }
+        noscript a {
+          display: block;
+          text-align: center;
+          margin: 35vh auto;
+        }
+      </style></noscript
+    >
+    <script type="module" crossorigin src="/chronique-voyage/assets/index-NxGwPPuf.js"></script>
+    <link rel="stylesheet" crossorigin href="/chronique-voyage/assets/index-YJgqTLDK.css">
+  </head>
+  <body>
+    <svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="or" x2=".7" y2="1">
+          <stop stop-color="#8d5d1c" />
+          <stop offset=".4" stop-color="#e6b659" />
+          <stop offset=".64" stop-color="#ac7122" />
+          <stop offset="1" stop-color="#edbf69" />
+        </linearGradient>
+        <path id="etoile" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10" fill="currentColor" />
+        <g id="rayon" stroke="currentColor" fill="none">
+          <path d="M0-94V-50M-4-67L0-75L4-67L0-59Z" />
+          <circle cy="-82" r="1.2" fill="currentColor" />
+          <path d="M-13-67Q-9-70-7-76M13-67Q9-70 7-76" />
+        </g>
+        <symbol id="rose" viewBox="-110 -110 220 220">
+          <g stroke="currentColor" fill="none">
+            <circle r="59" />
+            <circle r="53" stroke-width=".7" stroke-dasharray="1 4" />
+            <circle r="68" stroke-width=".65" stroke-dasharray="82 25" stroke-dashoffset="-12" />
+            <path d="M-38-38 0-13 38-38 13 0 38 38 0 13-38 38-13 0Z" stroke-width=".7" />
+          </g>
+          <use href="#rayon" />
+          <use href="#rayon" transform="rotate(90)" />
+          <use href="#rayon" transform="rotate(180)" />
+          <use href="#rayon" transform="rotate(270)" />
+          <use href="#etoile" transform="translate(-48 -48) scale(.7)" />
+          <use href="#etoile" transform="translate(48 48) scale(.7)" />
+        </symbol>
+        <g id="arabesque" fill="currentColor">
+          <path
+            d="M10 0C23-11 25 7 42 1Q58-3 129 0Q76 .5 49 1C24 8 23-9 10 0M21 1Q26 8 36 6Q27 6 21 1M36-2Q46-7 57-5Q43-5 36-2"
+          />
+          <path d="M11 0L16-2L20 0L16 2Z M63 0 69-2 75 0 69 2Z" />
+          <circle cx="131" r="1.3" />
+        </g>
+        <symbol id="trait" viewBox="-140 -14 280 28">
+          <use href="#arabesque" />
+          <use href="#arabesque" transform="scale(-1 1)" />
+          <use href="#etoile" />
+          <path d="M-9 0 0-12 9 0 0 12Z" fill="none" stroke="currentColor" stroke-width=".8" />
+        </symbol>
+        <symbol id="avance" viewBox="0 0 28 20">
+          <path
+            d="M1 10h25m-7-7 7 7-7 7M8 10l-5-4m5 4-5 4"
+            stroke="currentColor"
+            stroke-width="1.3"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="croix" viewBox="0 0 24 24">
+          <path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="1.6" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="attente" aria-hidden="true">
+      <svg viewBox="-50 -50 100 100">
+        <use href="#rose" width="100" height="100" x="-50" y="-50" />
+        <use href="#etoile" transform="scale(2.4)" />
+      </svg>
+    </div>
+    <noscript
+      ><a href="./demo.html">Chronique · Activez JavaScript pour découvrir l’aventure</a></noscript
+    >
+    <div class="outils">
+      <button id="compte-rapide" class="rond" data-windows aria-haspopup="dialog">Windows</button>
+      <button
+        id="son"
+        class="rond"
+        aria-pressed="false"
+        aria-label="Activer les sons"
+        title="Activer les sons"
+      >
+        <svg
+          viewBox="0 0 26 26"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 10H7L13 5V21L7 16H3Z" />
+          <path class="muet" d="M17 10L23 16M23 10L17 16" />
+          <path class="audible" d="M17 9Q21 13 17 17M20 6Q27 13 20 20" />
+        </svg>
+      </button>
+      <button
+        id="menu"
+        class="rond"
+        aria-label="Ouvrir le sommaire"
+        title="Sommaire"
+        aria-haspopup="dialog"
+      >
+        <svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true">
+          <path d="M5 6h16v1.6H5Zm-2 6.2h20v1.6H3ZM5 18.4h16V20H5Z" />
+        </svg>
+      </button>
+    </div>
+    <main>
+      <section id="voile" aria-label="Les îles du ciel">
+        <div id="monde" class="repere"></div>
+        <div id="ciel">
+          <div class="paysage">
+            <picture>
+              <source media="(max-width:760px)" srcset="/chronique-voyage/voyage/archipel-m.webp" />
+              <img
+                id="archipel"
+                alt="Des cascades s’échappent d’une cité suspendue au-dessus d’une mer de nuages."
+                fetchpriority="high"
+                src="/chronique-voyage/voyage/archipel.webp"
+              />
+            </picture>
+          </div>
+          <div class="brise" aria-hidden="true"><i></i><i></i></div>
+          <div id="vol" aria-hidden="true"></div>
+          <div id="prairie" aria-hidden="true"></div>
+          <div class="lumiere" aria-hidden="true"></div>
+          <button
+            id="aeronef"
+            title="Lire le journal de bord"
+            aria-label="Lire le journal de bord du navire"
+            aria-haspopup="dialog"
+            inert
+          >
+            <img src="/chronique-voyage/voyage/envol.webp" alt="" draggable="false" />
+            <span aria-hidden="true">✧</span>
+          </button>
+          <div class="identite" inert>
+            <h1 tabindex="-1">Chronique</h1>
+            <svg class="divider" aria-hidden="true"><use href="#trait" /></svg>
+            <h2>Il existe autant de mondes<br />que d’histoires à raconter.</h2>
+            <p>
+              Chronique est un jeu de rôle textuel multijoueur. Créez vos univers, incarnez vos
+              personnages et écrivez la suite de l’aventure avec vos amis.
+            </p>
+            <a href="#jouer" class="guide"
+              >Découvrir le jeu <svg aria-hidden="true"><use href="#avance" /></svg
+            ></a>
+          </div>
+          <div id="brume" aria-hidden="true">
+            <picture>
+              <source media="(max-width:760px)" srcset="/chronique-voyage/voyage/voile-m.webp" />
+              <img id="matin" alt="" fetchpriority="high" src="/chronique-voyage/voyage/voile.webp" />
+            </picture>
+          </div>
+          <div class="traverse" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="poussiere" aria-hidden="true"></div>
+          <div id="invitation">
+            <a href="#monde" class="titre" aria-label="Levez le voile.">
+              <span class="sceau" aria-hidden="true">
+                <svg><use href="#rose" /></svg>
+                <img alt="" src="/chronique-voyage/voyage/plume.webp" draggable="false" />
+              </span>
+              <span>Levez le <em>voile.</em></span>
+              <svg class="divider" aria-hidden="true"><use href="#trait" /></svg>
+            </a>
+            <a href="#monde" class="descendre" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 48 94" fill="none" stroke="currentColor" stroke-width="1.25">
+                <path d="M24 1V63" stroke-width=".9" />
+                <path d="M24 39 29 49 24 59 19 49Z" />
+                <path d="M10 60Q24 66 24 73Q24 66 38 60M14 74 24 83 34 74" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="jouer" aria-labelledby="comment">
+        <div class="canopee" aria-hidden="true"></div>
+        <div class="foret" aria-hidden="true"></div>
+        <div class="poussiere" aria-hidden="true"></div>
+        <div class="scene">
+          <div class="guide-jeu">
+            <div class="surtitre">Les Murmures de Sylveronce</div>
+            <h2 id="comment" tabindex="-1">Découvrez<br /><em>comment jouer</em></h2>
+            <div class="modes" aria-label="Mode de jeu" role="group">
+              <button id="narration" aria-pressed="true" aria-controls="recit">
+                <img alt="" loading="lazy" src="/chronique-voyage/art/quill.webp" />La narration
+              </button>
+              <button id="combat" aria-pressed="false" aria-controls="tactique">
+                <img alt="" loading="lazy" src="/chronique-voyage/art/swords.webp" />Le combat
+              </button>
+            </div>
+            <div aria-live="polite" class="description">
+              <div id="recit">
+                <p>
+                  Le maître du jeu décrit la clairière et prête sa voix à Pip. À vous de faire parler
+                  votre personnage ou de décrire son prochain geste.
+                </p>
+                <p>
+                  Un murmure en pointillés, la peur en mauve, un cri qui brise sa bulle… Chaque voix a sa
+                  couleur.
+                </p>
+              </div>
+              <div id="tactique" hidden>
+                <p>
+                  Déplacez votre personnage sur le plateau, décrivez votre action et choisissez une
+                  compétence. Chronique lance les dés et inscrit le résultat dans le récit.
+                </p>
+                <button id="lancer">
+                  <canvas aria-hidden="true"></canvas
+                  ><span
+                    >Lancer le dé à 20 faces
+                    <small id="resultat" role="status"
+                      >Sur un 12 ou plus, Élya joue en premier.</small
+                    ></span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="table">
+            <button class="apercu" aria-label="Agrandir l’aperçu de la narration" aria-haspopup="dialog">
+              <img
+                class="page"
+                loading="lazy"
+                width="822"
+                height="705"
+                alt="Extrait du fil de Sylveronce. Pip chuchote, Kaël écarte les fougères, Brume tremble et Torin crie."
+                src="/chronique-voyage/voyage/recit.webp"
+              />
+              <span class="carte" aria-hidden="true"
+                ><img
+                  width="832"
+                  height="659"
+                  alt="Plateau de la clairière. Les quatre héros font face à trois gobelins." /><span
+                  class="initiative"
+                ></span
+              ></span>
+              <span class="extrait"
+                >Pip chuchote<br /><em
+                  >« Chut… Ils sont encore là. Je les ai vus, entre les arbres ! »</em
+                ></span
+              >
+              <span class="extrait"
+                >La Clairière des Lucioles<br /><em
+                  >Élya, Kaël, Brume et Torin font face à trois gobelins.</em
+                ></span
+              >
+              <span class="agrandir"
+                ><svg
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="M3 10V4h6m6 0h6v6m0 4v6h-6M9 20H3v-6" /></svg
+                >Agrandir l’aperçu</span
+              >
+            </button>
+          </div>
+          <div class="suite">
+            <button id="demo" class="primaire">
+              Vivre ma première aventure <svg aria-hidden="true"><use href="#avance" /></svg>
+            </button>
+            <a href="#depart" class="texte">Poursuivre le voyage <span>↓</span></a>
+          </div>
+        </div>
+      </section>
+      <section id="depart" aria-labelledby="debut">
+        <picture>
+          <source media="(max-width:760px)" srcset="/chronique-voyage/voyage/seuil-m.webp" />
+          <img
+            loading="lazy"
+            src="/chronique-voyage/voyage/seuil.webp"
+            alt="Deux voyageurs montent vers une arche de pierre qui encadre une cité volante au couchant."
+          />
+        </picture>
+        <div class="poussiere" aria-hidden="true"></div>
+        <div class="epilogue">
+          <svg class="divider" aria-hidden="true"><use href="#trait" /></svg>
+          <h2 tabindex="-1" id="debut">
+            Toutes les histoires<br />commencent quelque part.<br /><em
+              >Et si celle-ci était la vôtre ?</em
+            >
+          </h2>
+          <div class="choix"><button class="primaire" data-windows aria-haspopup="dialog">Chronique pour Windows</button></div>
+          <p>
+            Sans compte, vous pouvez aussi<br /><a href="./demo.html"
+              >rejoindre la campagne en invité.</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+    <dialog id="sommaire" aria-labelledby="chapitres">
+      <div id="repertoire">
+        <header class="entete-menu">
+          <h2 id="chapitres">Chronique</h2>
+          <svg class="divider" aria-hidden="true"><use href="#trait" /></svg>
+        </header>
+        <nav aria-label="Sommaire">
+          <section>
+            <h3>Voyage</h3>
+            <a href="#voile">Levez le voile</a>
+            <a href="#monde">Les îles du ciel</a>
+            <a href="#jouer">Comment jouer</a>
+            <a href="#depart">Débuter l’aventure</a>
+          </section>
+          <section>
+            <h3>Jouer</h3>
+            <a href="./demo.html">Jouer en invité</a>
+            <button data-windows aria-haspopup="dialog">Chronique pour Windows</button><a href="#depart">Ouvrir ma table</a>
+          </section>
+          <section>
+            <h3>Informations</h3>
+            <button data-info="projet">À propos</button>
+            <button data-info="questions">Questions fréquentes</button>
+            <button data-info="contact">Contact et assistance</button>
+            <button data-info="credits">Crédits</button>
+          </section>
+          <section class="reglages">
+            <h3>Confort</h3>
+            <button data-info="navigation">Accessibilité</button>
+            <button id="mouvement" aria-pressed="false">Réduire les animations</button>
+          </section>
+        </nav>
+        <footer>
+          <button data-info="mentions">Mentions légales</button>
+          <button data-info="conditions">Conditions d’utilisation</button>
+          <button data-info="vie">Confidentialité</button>
+          <button data-info="donnees">Cookies et stockage</button>
+        </footer>
+      </div>
+      <div id="fiche" hidden>
+        <button class="retour-menu">← Retour au menu</button>
+        <h2 id="rubrique" tabindex="-1"></h2>
+        <section id="projet">
+          <p>
+            Chronique est un jeu de rôle par écrit. Le maître du jeu pose le décor, les joueurs prêtent
+            leur voix aux personnages et les dés tranchent les actions incertaines.
+          </p>
+          <p>
+            Dans <em>Les Murmures de Sylveronce</em>, prenez tour à tour la place d’un joueur et celle du
+            maître du jeu. Cette démo se joue sur un seul appareil. Avec un compte sur le serveur local,
+            vous pouvez aussi inviter des joueurs à votre propre table.
+          </p>
+          <a class="texte" href="#jouer">Découvrir le jeu</a>
+        </section>
+        <section id="questions">
+          <h3>Faut-il créer un compte ?</h3>
+          <p>
+            « Jouer en invité » ouvre la démonstration. Pour conserver vos personnages et ouvrir une
+            partie, créez un compte sur le serveur local. Gardez votre code de secours.
+          </p>
+          <h3>Comment reprendre ma partie ?</h3>
+          <p>
+            La démo reprend dans ce navigateur. Sur Windows, ouvrez « Mes campagnes » au refuge. Pour participer à
+            une séance, saisissez le lien fourni par votre maître du jeu dans la barre d’adresse.
+          </p>
+          <h3>Comment lire le journal de bord ?</h3>
+          <p>Rejoignez les îles du ciel et sélectionnez le navire à l’étoile dorée.</p>
+          <h3>Pourquoi le voyage est-il silencieux ?</h3>
+          <p>
+            Les sons sont coupés au départ. Utilisez le haut-parleur à côté du menu pour entendre les
+            effets.
+          </p>
+        </section>
+        <section id="contact"><p>Préparez votre message ici puis partagez-le dans le <a href="https://github.com/Emynado01/chronique-voyage/issues" rel="noreferrer">suivi public du projet</a>. N’y joignez aucune donnée privée.</p><label for="message">Votre message</label>
+          <textarea
+            id="message"
+            rows="4"
+            maxlength="3000"
+            placeholder="Indiquez l’écran, votre action et ce qui s’est passé. Évitez les données personnelles."
+          ></textarea>
+          <p>Aucun envoi automatique. Le brouillon reste ici jusqu’à la fermeture du menu.</p>
+          <button class="texte" id="copier">Copier le message</button>
+          <button class="texte" id="enregistrer">Télécharger en .txt</button>
+          <p role="status" id="avis"></p>
+        </section>
+        <section id="credits">
+          <h3>Univers et illustrations</h3>
+          <p>
+            Les personnages, la clairière et les captures du jeu proviennent de la campagne de
+            Sylveronce. Les panoramas de l’accueil ont été créés avec l’aide d’un outil de génération
+            d’images.
+          </p>
+          <h3>Animation et son</h3>
+          <p>
+            Le navigateur dessine les hirondelles et les embruns. Il synthétise aussi le vent, les
+            tintements et les bruits de page.
+          </p>
+          <h3>Typographies et licences</h3>
+          <p>
+            <a href="/voyage/LICENSE" download="Cormorant-Garamond.txt">Cormorant Garamond</a> ·
+            <a href="/fonts/berkshire-swash-LICENSE.txt" download>Berkshire Swash</a> ·
+            <a href="/fonts/alegreya-LICENSE.txt" download>Alegreya</a>
+          </p>
+        </section>
+        <section id="navigation">
+          <p>
+            Le sommaire permet de rejoindre chaque étape sans traverser les nuages. Utilisez Tab pour
+            parcourir les commandes, Entrée pour suivre un lien et Échap pour fermer une fenêtre.
+          </p>
+          <p>
+            La préférence de mouvement réduit de l’appareil est prise en compte à l’ouverture. Dans le
+            menu, la rubrique Confort vous permet aussi de suspendre ou de réactiver les animations.
+          </p>
+          <p>
+            Les effets sonores sont facultatifs. Les résultats du dé s’affichent également sous forme de
+            texte.
+          </p>
+        </section>
+        <section id="mentions"><h3>Chronique · Démonstration publique</h3><p>La vitrine et la démo de Sylveronce sont publiées sur GitHub Pages par Emynado01. Les parties privées sont hébergées sur le PC de chaque maître du jeu.</p><a class="texte" href="https://github.com/Emynado01/chronique-voyage/issues" rel="noreferrer">Contacter le projet sur GitHub</a></section>
+        <section id="conditions">
+          <p>
+            La démo invitée est gratuite. La génération facultative d’illustrations dans l’atelier utilise
+            la clé OpenAI du serveur et entraîne des frais pour son propriétaire.
+          </p>
+          <p>
+            Si vous partagez le navigateur, convenez ensemble des changements à apporter à la campagne.
+            Les actions de jeu peuvent modifier la partie de tous les participants.
+          </p>
+          <p>
+            Utilisez un pseudonyme et évitez d’inscrire des informations confidentielles dans le récit.
+            La progression peut être perdue si les données du site sont effacées.
+          </p>
+        </section>
+        <section id="vie"><p>GitHub Pages reçoit les requêtes de visite. La démo conserve sa progression dans votre navigateur. Elle ne vous demande ni mot de passe ni clé API. Les comptes et les campagnes privées se trouvent sur le PC qui héberge la partie.</p><p>Un lien de jeu à distance utilise un relais Cloudflare. Les outils IA facultatifs dans l’application peuvent envoyer des contenus à OpenAI aux frais du propriétaire de la clé.</p></section>
+        <section id="donnees"><p>La démo utilise le stockage local du navigateur. Pour recommencer, utilisez les réglages dans le jeu. Effacer les données du site supprime la partie locale.</p></section>
+      </div>
+    </dialog>
+    <dialog id="journal" aria-labelledby="route">
+      <div class="surtitre">Journal de bord · Jour 7</div>
+      <h2 id="route">L’Hirondelle</h2>
+      <p>
+        À l’aube, le vent a porté jusqu’au pont une plume bleue. Elle pointe toujours vers la même île,
+        même quand le navire vire de bord.
+      </p>
+      <p>Au-dessous de nous, les cloches de Sylveronce viennent de se taire.</p>
+      <a class="primaire" href="#jouer"
+        >Suivre la plume <svg aria-hidden="true"><use href="#avance" /></svg
+      ></a>
+    </dialog>
+    <dialog id="vision" aria-label="Aperçu du jeu">
+      <img id="capture" alt="" />
+      <div class="choix">
+        <button class="texte" id="basculer">Voir le combat</button
+        ><a class="primaire" href="./demo.html">Jouer en invité</a>
+      </div>
+    </dialog>
+    <dialog id="partie" aria-labelledby="aventure">
+      <div class="surtitre">Première aventure</div>
+      <h2 id="aventure">Les Murmures de Sylveronce</h2>
+      <p>Les lucioles se figent. Dans le silence, une branche craque. Que faites-vous ?</p>
+      <p>
+        Jouez en invité dans la démo locale. Vous pouvez passer du rôle de joueur à celui de maître du
+        jeu. Le maître du jeu IA n’est pas encore disponible.
+      </p>
+      <a href="./demo.html" class="primaire"
+        >Entrer dans la clairière <svg aria-hidden="true"><use href="#avance" /></svg
+      ></a>
+    </dialog>
+    <dialog id="windows" aria-labelledby="titre-windows"><div class="surtitre">Chronique · Maître du jeu</div><h2 id="titre-windows">Ouvrir ma table</h2><p>Sur votre PC, préparez vos aventures et invitez vos joueurs par lien. Pour jouer à distance, gardez Chronique ouvert pendant la séance.</p><p>La prochaine version Windows est en cours de vérification. Vous pouvez déjà essayer la démo de Sylveronce dans ce navigateur.</p><a class="texte" href="./demo.html">Essayer la démo dans le navigateur</a></dialog>
+    <template id="fermeture"
+      ><button class="fermer" aria-label="Fermer">
+        <svg aria-hidden="true"><use href="#croix" /></svg></button
+    ></template>
+  </body>
+</html>
